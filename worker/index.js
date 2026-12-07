@@ -59,6 +59,7 @@ export function gtmeDirectAsset(pathname) {
   const bare = pathname === "/" ? pathname : pathname.replace(/\/index\.html$/, "").replace(/\/+$/, "");
   if (bare === "/privacy") return "/gotomarketexperts/privacy/index.html";
   if (bare === "/terms") return "/gotomarketexperts/terms/index.html";
+  if (bare === "/sample-plan") return "/gotomarketexperts/sample-plan/index.html";
   if (pathname === "/robots.txt") return "/gotomarketexperts/robots.txt";
   if (pathname === "/sitemap.xml") return "/gotomarketexperts/sitemap.xml";
   return null;
