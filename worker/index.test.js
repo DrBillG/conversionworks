@@ -1,11 +1,15 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import worker, { isSermonPageAlias, sermonAssetPath } from "./index.js";
+import worker, { decorateGtme, isSermonPageAlias, sermonAssetPath } from "./index.js";
 
 const SERMON = "sermonvideo.conversionworks.site";
 const GTME = "gotomarketexperts.app";
 const GTME_PAGE = readFileSync(new URL("../public/gotomarketexperts/index.html", import.meta.url), "utf8");
+const GTME_PRIVACY = readFileSync(new URL("../public/gotomarketexperts/privacy/index.html", import.meta.url), "utf8");
+const GTME_TERMS = readFileSync(new URL("../public/gotomarketexperts/terms/index.html", import.meta.url), "utf8");
+const GTME_ROBOTS = readFileSync(new URL("../public/gotomarketexperts/robots.txt", import.meta.url), "utf8");
+const GTME_SITEMAP = readFileSync(new URL("../public/gotomarketexperts/sitemap.xml", import.meta.url), "utf8");
 
 function assetsFrom(files, redirects = {}) {
   return {
@@ -102,6 +106,11 @@ function gtmeAssets() {
   return assetsFrom(
     {
       "/gotomarketexperts/": { body: GTME_PAGE, type: "text/html" },
+      "/gotomarketexperts/privacy/index.html": { body: GTME_PRIVACY, type: "text/html" },
+      "/gotomarketexperts/terms/index.html": { body: GTME_TERMS, type: "text/html" },
+      "/gotomarketexperts/robots.txt": { body: GTME_ROBOTS, type: "text/plain; charset=utf-8" },
+      "/gotomarketexperts/sitemap.xml": { body: GTME_SITEMAP, type: "application/xml" },
+      "/gotomarketexperts/fonts/inter-400.woff2": { body: "woff", type: "font/woff2" },
       "/": { body: "directory home", type: "text/html" },
       "/sermonvideo/": { body: "<html id=\"start\">sermon</html>", type: "text/html" },
     },
@@ -179,6 +188,9 @@ test("landing page keeps the approved copy and does not name the other brands", 
   assert.match(GTME_PAGE, /MecAI\("open"\)/);
   assert.match(GTME_PAGE, /Who is this for\?/);
   assert.match(GTME_PAGE, /Four founding pilot seats are open at no cost\. After that, join the list for founding pricing\./);
+  assert.match(GTME_PAGE, /<title>Go-To-Market Experts — Complete Plans, Seven AI Experts<\/title>/);
+  assert.match(GTME_PAGE, /fonts\/inter-400\.woff2/);
+  assert.match(GTME_PAGE, /"@type": "FAQPage"/);
   const visible = GTME_PAGE.replace(/<script\b[\s\S]*?<\/script>/gi, "");
   for (const banned of [
     "MinistryAI",
@@ -192,4 +204,69 @@ test("landing page keeps the approved copy and does not name the other brands", 
   ]) {
     assert.equal(visible.toLowerCase().includes(banned.toLowerCase()), false, banned);
   }
+});
+
+test("gotomarketexperts.app serves privacy, terms, robots, and sitemap only on that host", async () => {
+  const env = { ASSETS: gtmeAssets() };
+
+  const privacy = await call(GTME, "/privacy", env);
+  assert.equal(privacy.status, 200);
+  assert.equal(privacy.headers.get("content-type"), "text/html; charset=utf-8");
+  assert.equal(privacy.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(privacy.headers.get("referrer-policy"), "strict-origin-when-cross-origin");
+  assert.equal(privacy.headers.get("strict-transport-security"), null);
+  assert.equal(privacy.headers.get("content-security-policy"), null);
+  assert.match(await privacy.text(), /Privacy Policy for Go-To-Market Experts/);
+
+  const privacySlash = await call(GTME, "/privacy/", env);
+  assert.equal(privacySlash.status, 200);
+  assert.match(await privacySlash.text(), /Ministry Dynamics LLC/);
+
+  const terms = await call(GTME, "/terms", env);
+  assert.equal(terms.status, 200);
+  const termsBody = await terms.text();
+  assert.match(termsBody, /Terms of Use for Go-To-Market Experts/);
+  assert.match(termsBody, /Shasta County, California/);
+
+  const robots = await call(GTME, "/robots.txt", env, "text/plain");
+  assert.equal(robots.status, 200);
+  const robotsBody = await robots.text();
+  assert.match(robotsBody, /User-agent: \*/);
+  assert.match(robotsBody, /Allow: \//);
+  assert.match(robotsBody, /Sitemap: https:\/\/gotomarketexperts\.app\/sitemap\.xml/);
+  assert.doesNotMatch(robotsBody, /GPTBot|ClaudeBot|Google-Extended|CCBot|Bytespider|anthropic-ai/i);
+
+  const sitemap = await call(GTME, "/sitemap.xml", env, "application/xml");
+  assert.equal(sitemap.status, 200);
+  const sitemapBody = await sitemap.text();
+  assert.match(sitemapBody, /<loc>https:\/\/gotomarketexperts\.app\/<\/loc>/);
+  assert.match(sitemapBody, /<loc>https:\/\/gotomarketexperts\.app\/privacy<\/loc>/);
+  assert.match(sitemapBody, /<loc>https:\/\/gotomarketexperts\.app\/terms<\/loc>/);
+
+  const font = await call(GTME, "/fonts/inter-400.woff2", env, "font/woff2");
+  assert.equal(font.status, 200);
+  assert.equal(font.headers.get("cache-control"), "public, max-age=604800");
+
+  const mainPrivacy = await call("conversionworks.site", "/privacy", env);
+  assert.equal(mainPrivacy.status, 404);
+  assert.equal(await mainPrivacy.text(), "missing");
+
+  const mainRobots = await call("conversionworks.site", "/robots.txt", env, "text/plain");
+  assert.equal(mainRobots.status, 404);
+
+  const sermonPrivacy = await call(SERMON, "/privacy", env);
+  assert.equal(sermonPrivacy.status, 200);
+  assert.match(await sermonPrivacy.text(), /id="start"/);
+  assert.equal(sermonPrivacy.headers.get("x-content-type-options"), null);
+
+  const sermonRobots = await call(SERMON, "/robots.txt", env, "text/plain");
+  assert.equal(sermonRobots.status, 404);
+});
+
+test("fingerprinted fonts and images would cache for a year", () => {
+  const response = decorateGtme(
+    new Response("font", { headers: { "content-type": "font/woff2" } }),
+    "/fonts/inter-400.a1b2c3d4.woff2",
+  );
+  assert.equal(response.headers.get("cache-control"), "public, max-age=31536000, immutable");
 });

@@ -35,20 +35,59 @@ export default {
     if (isPageAlias(url.pathname, root)) {
       const target = new URL("/", url.origin);
       target.search = url.search;
-      return Response.redirect(target.toString(), 301);
+      const redirect = Response.redirect(target.toString(), 301);
+      return root === GTME_ROOT ? decorateGtme(redirect, url.pathname) : redirect;
     }
 
+    const direct = root === GTME_ROOT ? gtmeDirectAsset(url.pathname) : null;
     const assetUrl = new URL(request.url);
-    assetUrl.pathname = assetPath(url.pathname, root);
+    assetUrl.pathname = direct || assetPath(url.pathname, root);
     let response = await fetchAsset(env, assetUrl, request);
-    if (response.status === 404 && acceptsHtml(request)) {
+    if (!direct && response.status === 404 && acceptsHtml(request)) {
       const indexUrl = new URL(assetUrl);
       indexUrl.pathname = `${root}/`;
       response = await fetchAsset(env, indexUrl, request);
     }
-    return response;
+    return root === GTME_ROOT ? decorateGtme(response, url.pathname) : response;
   },
 };
+
+const STATIC_ASSET = /\.(?:avif|gif|ico|jpe?g|png|svg|webp|woff2?|ttf|otf)$/i;
+const FINGERPRINTED_ASSET = /\.[0-9a-f]{8,}\.(?:avif|gif|ico|jpe?g|png|svg|webp|woff2?|ttf|otf)$/i;
+
+export function gtmeDirectAsset(pathname) {
+  const bare = pathname === "/" ? pathname : pathname.replace(/\/index\.html$/, "").replace(/\/+$/, "");
+  if (bare === "/privacy") return "/gotomarketexperts/privacy/index.html";
+  if (bare === "/terms") return "/gotomarketexperts/terms/index.html";
+  if (pathname === "/robots.txt") return "/gotomarketexperts/robots.txt";
+  if (pathname === "/sitemap.xml") return "/gotomarketexperts/sitemap.xml";
+  return null;
+}
+
+export function decorateGtme(response, pathname) {
+  const headers = new Headers(response.headers);
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.delete("Strict-Transport-Security");
+  headers.delete("Content-Security-Policy");
+  const contentType = headers.get("content-type") || "";
+  if (/^text\/html\b/i.test(contentType)) {
+    headers.set("content-type", "text/html; charset=utf-8");
+  }
+  if (STATIC_ASSET.test(pathname)) {
+    headers.set(
+      "Cache-Control",
+      FINGERPRINTED_ASSET.test(pathname)
+        ? "public, max-age=31536000, immutable"
+        : "public, max-age=604800",
+    );
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
 
 export function isSermonPageAlias(pathname) {
   return isPageAlias(pathname, SERMON_ROOT);
