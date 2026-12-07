@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import worker, { isSermonPageAlias, sermonAssetPath } from "./index.js";
 
 const SERMON = "sermonvideo.conversionworks.site";
+const GTME = "gotomarketexperts.app";
+const GTME_PAGE = readFileSync(new URL("../public/gotomarketexperts/index.html", import.meta.url), "utf8");
 
 function assetsFrom(files, redirects = {}) {
   return {
@@ -93,4 +96,99 @@ test("other hosts are not rewritten", async () => {
   assert.equal(alias.status, 200);
   assert.match(await alias.text(), /id="start"/);
   assert.equal(alias.headers.get("location"), null);
+});
+
+function gtmeAssets() {
+  return assetsFrom(
+    {
+      "/gotomarketexperts/": { body: GTME_PAGE, type: "text/html" },
+      "/": { body: "directory home", type: "text/html" },
+      "/sermonvideo/": { body: "<html id=\"start\">sermon</html>", type: "text/html" },
+    },
+    { "/gotomarketexperts/index.html": "/gotomarketexperts/" },
+  );
+}
+
+test("gotomarketexperts.app / returns the landing page", async () => {
+  const response = await call(GTME, "/", { ASSETS: gtmeAssets() });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("location"), null);
+  const body = await response.text();
+  assert.match(body, /Give every client a complete go-to-market plan, built with seven AI experts on your team/);
+  assert.match(body, /© 2026 Go-To-Market Experts/);
+});
+
+test("gotomarketexperts.app follows the index.html 307 internally", async () => {
+  const response = await call(GTME, "/index.html", { ASSETS: gtmeAssets() });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("location"), null);
+  assert.match(await response.text(), /Go-To-Market Experts/);
+});
+
+test("gotomarketexperts.app folder alias 301s to / and keeps the query", async () => {
+  const response = await call(GTME, "/gotomarketexperts/?ref=1", { ASSETS: gtmeAssets() });
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get("location"), `https://${GTME}/?ref=1`);
+});
+
+test("gotomarketexperts.app unknown html path falls back to the page", async () => {
+  const response = await call(GTME, "/no-such", { ASSETS: gtmeAssets() });
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /<h1>/);
+});
+
+test("gotomarketexperts.app missing asset stays 404 when the client does not want html", async () => {
+  const response = await call(GTME, "/missing.png", { ASSETS: gtmeAssets() }, "image/png");
+  assert.equal(response.status, 404);
+});
+
+test("www.gotomarketexperts.app redirects to the apex and keeps path and query", async () => {
+  const response = await call("www.gotomarketexperts.app", "/start?ref=1", { ASSETS: gtmeAssets() });
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get("location"), `https://${GTME}/start?ref=1`);
+});
+
+test("existing hosts stay put when the new site is in the asset set", async () => {
+  const env = { ASSETS: gtmeAssets() };
+  const home = await call("conversionworks.site", "/", env);
+  assert.equal(home.status, 200);
+  assert.equal(home.headers.get("location"), null);
+  assert.equal(await home.text(), "directory home");
+
+  const sermon = await call(SERMON, "/", env);
+  assert.equal(sermon.status, 200);
+  assert.match(await sermon.text(), /id="start"/);
+
+  const onMainHost = await call("conversionworks.site", "/gotomarketexperts/", env);
+  assert.equal(onMainHost.status, 200);
+  assert.equal(onMainHost.headers.get("location"), null);
+  assert.match(await onMainHost.text(), /Go-To-Market Experts/);
+
+  const otherWww = await call("www.conversionworks.site", "/", env);
+  assert.equal(otherWww.status, 200);
+  assert.equal(await otherWww.text(), "directory home");
+});
+
+test("landing page keeps the approved copy and does not name the other brands", () => {
+  assert.equal(
+    GTME_PAGE.match(/<script async src="https:\/\/meclabsai\.com\/embed\/chat\.js\?appId=Z1kR36e9JV7Q"><\/script>/g).length,
+    1,
+  );
+  assert.equal(GTME_PAGE.match(/Start a plan for a client/g).length, 2);
+  assert.match(GTME_PAGE, /MecAI\("open"\)/);
+  assert.match(GTME_PAGE, /Who is this for\?/);
+  assert.match(GTME_PAGE, /Four founding pilot seats are open at no cost\. After that, join the list for founding pricing\./);
+  const visible = GTME_PAGE.replace(/<script\b[\s\S]*?<\/script>/gi, "");
+  for (const banned of [
+    "MinistryAI",
+    "church",
+    "ministry",
+    "ConversionWorks",
+    "conversionworks",
+    "Sermon Video",
+    "MECLABS",
+    "meclabs",
+  ]) {
+    assert.equal(visible.toLowerCase().includes(banned.toLowerCase()), false, banned);
+  }
 });

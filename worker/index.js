@@ -1,28 +1,49 @@
-// Sermon Video Stylizer lives in dist/sermonvideo (from public/sermonvideo).
-// On sermonvideo.conversionworks.site the site root is that folder. Asset
-// routing redirects /sermonvideo/index.html to /sermonvideo/ with a 307; that
+// Hostname sites are static folders in dist/ (copied from public/ on build).
+// sermonvideo.conversionworks.site serves /sermonvideo at the site root.
+// gotomarketexperts.app serves /gotomarketexperts at the site root.
+// www.gotomarketexperts.app 301s to the apex. Both names have to be attached
+// to this Worker in the Cloudflare dashboard; wrangler.jsonc intentionally
+// has no routes, so this file does not declare the domains.
+// Asset routing redirects /folder/index.html to /folder/ with a 307; that
 // redirect is followed here so the browser stays on /. Other hosts are untouched.
 const SERMON_HOST = "sermonvideo.conversionworks.site";
+const SERMON_ROOT = "/sermonvideo";
+const GTME_APEX = "gotomarketexperts.app";
+const GTME_WWW = "www.gotomarketexperts.app";
+const GTME_ROOT = "/gotomarketexperts";
+
+const HOST_ROOTS = {
+  [SERMON_HOST]: SERMON_ROOT,
+  [GTME_APEX]: GTME_ROOT,
+};
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname !== SERMON_HOST) {
+
+    if (url.hostname === GTME_WWW) {
+      const target = new URL(request.url);
+      target.hostname = GTME_APEX;
+      return Response.redirect(target.toString(), 301);
+    }
+
+    const root = HOST_ROOTS[url.hostname];
+    if (!root) {
       return env.ASSETS.fetch(request);
     }
 
-    if (isSermonPageAlias(url.pathname)) {
+    if (isPageAlias(url.pathname, root)) {
       const target = new URL("/", url.origin);
       target.search = url.search;
       return Response.redirect(target.toString(), 301);
     }
 
     const assetUrl = new URL(request.url);
-    assetUrl.pathname = sermonAssetPath(url.pathname);
+    assetUrl.pathname = assetPath(url.pathname, root);
     let response = await fetchAsset(env, assetUrl, request);
     if (response.status === 404 && acceptsHtml(request)) {
       const indexUrl = new URL(assetUrl);
-      indexUrl.pathname = "/sermonvideo/";
+      indexUrl.pathname = `${root}/`;
       response = await fetchAsset(env, indexUrl, request);
     }
     return response;
@@ -30,19 +51,23 @@ export default {
 };
 
 export function isSermonPageAlias(pathname) {
-  return (
-    pathname === "/sermonvideo" ||
-    pathname === "/sermonvideo/" ||
-    pathname === "/sermonvideo/index.html"
-  );
+  return isPageAlias(pathname, SERMON_ROOT);
 }
 
 export function sermonAssetPath(pathname) {
+  return assetPath(pathname, SERMON_ROOT);
+}
+
+function isPageAlias(pathname, root) {
+  return pathname === root || pathname === `${root}/` || pathname === `${root}/index.html`;
+}
+
+function assetPath(pathname, root) {
   if (pathname === "/" || pathname === "" || pathname === "/index.html") {
-    return "/sermonvideo/";
+    return `${root}/`;
   }
-  if (pathname.startsWith("/sermonvideo/")) return pathname;
-  return `/sermonvideo${pathname.startsWith("/") ? pathname : `/${pathname}`}`;
+  if (pathname.startsWith(`${root}/`)) return pathname;
+  return `${root}${pathname.startsWith("/") ? pathname : `/${pathname}`}`;
 }
 
 async function fetchAsset(env, assetUrl, request) {
