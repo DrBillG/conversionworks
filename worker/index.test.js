@@ -10,6 +10,7 @@ const GTME_PRIVACY = readFileSync(new URL("../public/gotomarketexperts/privacy/i
 const GTME_TERMS = readFileSync(new URL("../public/gotomarketexperts/terms/index.html", import.meta.url), "utf8");
 const GTME_ROBOTS = readFileSync(new URL("../public/gotomarketexperts/robots.txt", import.meta.url), "utf8");
 const GTME_SITEMAP = readFileSync(new URL("../public/gotomarketexperts/sitemap.xml", import.meta.url), "utf8");
+const GTME_SAMPLE = readFileSync(new URL("../public/gotomarketexperts/sample-plan/index.html", import.meta.url), "utf8");
 
 function assetsFrom(files, redirects = {}) {
   return {
@@ -108,6 +109,7 @@ function gtmeAssets() {
       "/gotomarketexperts/": { body: GTME_PAGE, type: "text/html" },
       "/gotomarketexperts/privacy/index.html": { body: GTME_PRIVACY, type: "text/html" },
       "/gotomarketexperts/terms/index.html": { body: GTME_TERMS, type: "text/html" },
+      "/gotomarketexperts/sample-plan/index.html": { body: GTME_SAMPLE, type: "text/html" },
       "/gotomarketexperts/robots.txt": { body: GTME_ROBOTS, type: "text/plain; charset=utf-8" },
       "/gotomarketexperts/sitemap.xml": { body: GTME_SITEMAP, type: "application/xml" },
       "/gotomarketexperts/fonts/inter-400.woff2": { body: "woff", type: "font/woff2" },
@@ -242,6 +244,27 @@ test("gotomarketexperts.app serves privacy, terms, robots, and sitemap only on t
   assert.match(sitemapBody, /<loc>https:\/\/gotomarketexperts\.app\/<\/loc>/);
   assert.match(sitemapBody, /<loc>https:\/\/gotomarketexperts\.app\/privacy<\/loc>/);
   assert.match(sitemapBody, /<loc>https:\/\/gotomarketexperts\.app\/terms<\/loc>/);
+  assert.match(sitemapBody, /<loc>https:\/\/gotomarketexperts\.app\/sample-plan<\/loc>/);
+
+  const sample = await call(GTME, "/sample-plan", env);
+  assert.equal(sample.status, 200);
+  assert.equal(sample.headers.get("content-type"), "text/html; charset=utf-8");
+  const sampleBody = await sample.text();
+  assert.match(sampleBody, /<title>Sample Go-To-Market Plan — Go-To-Market Experts<\/title>/);
+  assert.match(sampleBody, /Sample plan for a fictional company, Acme Analytics/);
+  assert.equal(sampleBody.match(/chat\.js\?appId=Z1kR36e9JV7Q/g).length, 1);
+
+  const sampleSlash = await call(GTME, "/sample-plan/", env);
+  assert.equal(sampleSlash.status, 200);
+  assert.match(await sampleSlash.text(), /Build a plan like this for your client/);
+
+  const mainSample = await call("conversionworks.site", "/sample-plan", env);
+  assert.equal(mainSample.status, 404);
+  assert.equal(await mainSample.text(), "missing");
+
+  const sermonSample = await call(SERMON, "/sample-plan", env);
+  assert.equal(sermonSample.status, 200);
+  assert.match(await sermonSample.text(), /id="start"/);
 
   const font = await call(GTME, "/fonts/inter-400.woff2", env, "font/woff2");
   assert.equal(font.status, 200);
