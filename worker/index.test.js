@@ -114,7 +114,8 @@ test("gotomarketexperts.app / returns the landing page", async () => {
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("location"), null);
   const body = await response.text();
-  assert.match(body, /Give every client a complete go-to-market plan, built with seven AI experts on your team/);
+  const text = body.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.match(text, /Give every client a complete go-to-market plan, built with seven AI experts on your team/);
   assert.match(body, /© 2026 Go-To-Market Experts/);
 });
 

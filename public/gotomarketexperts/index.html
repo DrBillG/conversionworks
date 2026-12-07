@@ -14,307 +14,454 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Give every client a complete go-to-market plan, built with seven AI experts on your team">
 <meta name="twitter:description" content="Market intelligence, sizing, customer profile, target accounts, organic growth, messaging and ad copy. One guided conversation, ready for your client and your brand.">
-<meta name="theme-color" content="#f6f4ef">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121614'/%3E%3Cpath d='M8 22.5V9.5h6.2c2.7 0 4.4 1.5 4.4 3.8 0 1.6-.8 2.8-2.2 3.4L20.6 22.5h-3.4l-3.6-5.2H11v5.2H8zm3-7.6h2.9c1.2 0 1.9-.6 1.9-1.6s-.7-1.6-1.9-1.6H11v3.2z' fill='%23f6f4ef'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#07070D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307070D'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23F47B20' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/inter-300.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Inter;font-style:normal;font-weight:300;font-display:swap;src:url("fonts/inter-300.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url("fonts/inter-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url("fonts/inter-500.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
-  --paper:#f6f4ef;
-  --ink:#121614;
-  --ink-soft:#24302a;
-  --line:#d9d4c8;
-  --green:#0f6b4c;
-  --green-deep:#0c5840;
-  --night:#121614;
-  --night-2:#1c2420;
-  --cream:#f6f4ef;
-  --serif:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,"Liberation Serif","Times New Roman",serif;
-  --sans:"Segoe UI",system-ui,-apple-system,"Liberation Sans",sans-serif;
+  --night:#07070D;
+  --night-2:#0A0A10;
+  --card:#12121A;
+  --card-2:#16161E;
+  --line:#26262F;
+  --text:#F2F2F5;
+  --muted:#8A8A99;
+  --cream:#F0EDE6;
+  --cream-ink:#111118;
+  --cream-muted:#55555F;
+  --orange:#F47B20;
+  --orange-deep:#C24E0A;
+  --peach:#F6B07A;
+  --violet:#8FA8FF;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"Cascadia Mono","SFMono-Regular","Liberation Mono",monospace;
   --wrap:1120px;
-  --pad:clamp(1.25rem,4vw,2rem);
+  --pad:clamp(1.15rem,4vw,1.75rem);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font:400 1.0625rem/1.6 var(--sans);
+  background:var(--night);
+  color:var(--text);
+  font:400 16px/1.6 var(--sans);
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
-img{max-width:100%;height:auto}
-h1,h2,p{margin:0}
-h1,h2{
-  font-family:var(--serif);
-  font-weight:500;
-  letter-spacing:-.02em;
-  line-height:1.08;
-  text-wrap:balance;
-}
+h1,h2,h3,p{margin:0}
 a{color:inherit}
+button,a,summary{font-family:inherit}
+:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
 .skip{
-  position:absolute;
-  left:var(--pad);
-  top:-4rem;
-  background:#fff;
-  color:var(--ink);
-  padding:.6rem 1rem;
-  z-index:5;
-  border-radius:4px;
+  position:absolute;left:1rem;top:-4rem;z-index:80;
+  background:#fff;color:#111;padding:.55rem .9rem;border-radius:8px;
 }
-.skip:focus{top:1rem;outline:3px solid var(--green);outline-offset:3px}
+.skip:focus{top:1rem}
 .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad)}
-.top{
-  display:flex;
-  align-items:center;
-  min-height:4.25rem;
-  border-bottom:1px solid var(--line);
-}
-.brand{
-  display:inline-flex;
-  align-items:center;
-  gap:.6rem;
-  font-weight:650;
-  letter-spacing:-.02em;
-  text-decoration:none;
-  font-size:1.02rem;
-}
-.brand::before{
-  content:"";
-  width:.72rem;
-  height:.72rem;
-  border-radius:2px;
-  background:var(--green);
-  flex:0 0 auto;
-}
-.hero{padding:clamp(2.75rem,8vw,6.5rem) 0 clamp(3rem,7vw,5.5rem)}
-.hero h1{
-  max-width:16em;
-  font-size:clamp(2.15rem,6.4vw,4.35rem);
-}
-.sub{
-  max-width:38rem;
-  margin-top:1.25rem;
-  font-size:clamp(1.05rem,2vw,1.3rem);
-  line-height:1.5;
-  color:var(--ink-soft);
-}
-.cta{margin-top:1.75rem}
-.fine{
-  max-width:36rem;
-  margin-top:.9rem;
-  font-size:.98rem;
-  color:var(--ink-soft);
-}
-.btn{
-  appearance:none;
-  border:0;
-  background:var(--green);
-  color:#fff;
-  font:650 1rem/1 var(--sans);
-  min-height:3rem;
-  padding:.9rem 1.3rem;
+section{scroll-margin-top:6.5rem}
+
+.nav{
+  position:fixed;z-index:30;top:14px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:.35rem;
+  width:max-content;max-width:calc(100% - 1.25rem);
+  padding:.4rem .4rem .4rem .95rem;
   border-radius:999px;
-  cursor:pointer;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
+  background:rgba(10,10,16,.72);
+  border:1px solid rgba(242,242,245,.1);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
 }
-.btn:hover{background:var(--green-deep)}
+.word{
+  display:inline-flex;align-items:baseline;gap:.35rem;
+  text-decoration:none;font-weight:500;font-size:.92rem;letter-spacing:-.02em;
+  white-space:nowrap;margin-right:.35rem;
+}
+.word span{color:var(--peach);font-weight:400}
+.nav-links{display:none;align-items:center;gap:.15rem}
+.nav-links a{
+  text-decoration:none;color:var(--muted);font-size:.84rem;
+  padding:.45rem .65rem;border-radius:999px;
+}
+.nav-links a:hover{color:var(--text)}
+.btn{
+  appearance:none;border:0;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:2.7rem;padding:.7rem 1.05rem;border-radius:999px;
+  background:linear-gradient(180deg,#F7931E,#E8650F);
+  color:#140C08;font-weight:500;font-size:.92rem;letter-spacing:-.01em;
+  box-shadow:0 8px 28px rgba(244,123,32,.32);
+}
+.btn:hover{filter:brightness(1.05)}
 .btn:active{transform:translateY(1px)}
-:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.band{padding:clamp(3rem,7vw,5.5rem) 0}
-.band h2{font-size:clamp(1.85rem,4vw,2.75rem);max-width:16em}
-.lede{
-  max-width:40rem;
-  margin-top:1rem;
-  color:var(--ink-soft);
-  font-size:1.08rem;
+.nav .btn{min-height:2.35rem;padding:.55rem .9rem;font-size:.84rem;white-space:nowrap}
+
+.hero{
+  position:relative;overflow:hidden;
+  padding:7.5rem 0 4.5rem;
+  background:
+    radial-gradient(420px 260px at 18% 28%, rgba(244,123,32,.22), transparent 70%),
+    radial-gradient(rgba(242,242,245,.16) 1px, transparent 1px);
+  background-size:auto,22px 22px;
+  background-color:var(--night);
 }
-.jobs{background:var(--night);color:var(--cream)}
-.jobs h2{max-width:12em}
-.roster{
-  list-style:none;
-  margin:2rem 0 0;
-  padding:0;
-  border-top:1px solid #2c3832;
+.hero::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:120px;
+  background:linear-gradient(transparent,var(--night));pointer-events:none;
 }
-.roster li{
-  padding:1.2rem 0;
-  border-bottom:1px solid #2c3832;
-  font-size:clamp(1.05rem,2vw,1.25rem);
-  line-height:1.45;
-  max-width:40rem;
+.hero-grid{position:relative;z-index:1;display:grid;gap:2.5rem;align-items:center}
+.hero h1{
+  font-weight:300;letter-spacing:-.045em;line-height:.96;
+  font-size:clamp(1.85rem,7.6vw,2.35rem);
+  text-transform:uppercase;max-width:16em;
 }
-.role{font-weight:680}
-.promises{display:grid;gap:2.5rem}
-.promises h2{font-size:clamp(1.6rem,3vw,2.15rem)}
-.promises p{margin-top:.85rem;color:var(--ink-soft);max-width:36rem}
-.close{
-  background:var(--night-2);
-  color:var(--cream);
+.hero h1 span{display:block}
+.hero h1 .peach{color:var(--peach)}
+.sub{margin-top:1.2rem;max-width:38rem;color:var(--muted);font-size:1.02rem;line-height:1.55}
+.cta{margin-top:1.6rem}
+.fine{margin-top:.85rem;max-width:36rem;color:var(--muted);font-size:.94rem}
+
+.mock{
+  background:linear-gradient(180deg,#14141C,#101018);
+  border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 30px 80px rgba(0,0,0,.35);
+  padding:1.1rem 1.1rem .55rem;
 }
-.close p{margin-top:1rem;max-width:38rem;color:#d5ddd7;font-size:1.08rem}
-.close .btn{
-  background:var(--cream);
-  color:var(--ink);
-  margin-top:1.5rem;
-}
-.close .btn:hover{background:#fff}
-.close .btn:focus-visible{outline-color:#fff}
-.faq h2{margin-bottom:.5rem}
-.faq details{border-top:1px solid var(--line);padding:1rem 0}
-.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{
-  cursor:pointer;
-  font-weight:650;
-  line-height:1.4;
-  padding:.35rem 1.75rem .35rem 0;
-}
-.faq summary:focus-visible{outline-offset:4px}
-.faq details p{margin-top:.75rem;color:var(--ink-soft);max-width:42rem}
-.foot{
-  padding:1.5rem 0 5.5rem;
-  color:var(--ink-soft);
+.mock-top{display:flex;align-items:center;gap:.4rem;padding:.15rem .25rem .85rem}
+.lamp{width:.45rem;height:.45rem;border-radius:50%;background:#3a3a46}
+.lamp.on{background:var(--violet)}
+.mock-title{margin-left:.35rem;font:500 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mock ul{list-style:none;margin:0;padding:0}
+.mock li{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.72rem .35rem;border-top:1px solid rgba(38,38,47,.9);
   font-size:.95rem;
 }
-@media (min-width:800px){
-  .promises{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
-  .promises p{max-width:none}
-  .close-inner{
-    display:flex;
-    align-items:flex-end;
-    justify-content:space-between;
-    gap:3rem;
-  }
-  .close .btn{margin-top:0;flex:0 0 auto}
+.tick{
+  width:1.35rem;height:1.35rem;border-radius:999px;flex:0 0 auto;
+  display:grid;place-items:center;
+  background:rgba(244,123,32,.16);color:var(--peach);
 }
-@media (max-width:420px){
-  .btn{width:100%}
-  .close .btn{width:100%}
+.tick svg{width:.8rem;height:.8rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.band{padding:clamp(4.2rem,8vw,6.5rem) 0}
+.eyebrow{
+  font:400 .72rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:.9rem;
+}
+.band h2{
+  font-weight:300;letter-spacing:-.03em;line-height:1.08;
+  font-size:clamp(2rem,4vw,2.7rem);text-wrap:balance;max-width:16em;
+}
+.accent{color:var(--orange)}
+.lede{margin-top:1rem;max-width:40rem;color:var(--muted);font-size:1.02rem}
+.plan{background:var(--night-2)}
+.plan-layout{display:grid;gap:1.5rem}
+.big{
+  margin:0;font-weight:300;letter-spacing:-.06em;line-height:.8;
+  font-size:clamp(5.5rem,16vw,9.5rem);color:var(--peach);
+}
+
+.team{background:var(--night)}
+.experts{
+  list-style:none;margin:2rem 0 0;padding:0;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:.85rem;
+}
+.experts li{flex:1 1 100%;min-width:0}
+.expert{
+  height:100%;
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:1.15rem 1.2rem 1.3rem;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.icon{width:1.7rem;height:1.7rem;display:block;color:var(--peach)}
+.icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.expert-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.35rem}
+.num{font:400 .72rem/1 var(--mono);letter-spacing:.14em;color:var(--muted)}
+.expert h3{
+  font-weight:400;font-size:1.2rem;letter-spacing:-.02em;line-height:1.25;
+}
+.expert p{margin-top:.4rem;color:var(--muted);font-size:.95rem}
+
+.cream{background:var(--cream);color:var(--cream-ink)}
+.cream .accent{color:var(--orange-deep)}
+.promises{display:grid;gap:1rem;margin-top:.25rem}
+.promise{
+  background:#F7F4EE;border-radius:22px;padding:1.4rem 1.35rem 1.5rem;
+  box-shadow:0 18px 50px rgba(17,17,24,.08);
+}
+.promise h2{font-size:clamp(1.7rem,3vw,2.15rem)}
+.promise p{margin-top:.75rem;color:var(--cream-muted);font-size:.98rem}
+
+.finale{background:var(--night);padding-top:0}
+.panel{
+  position:relative;overflow:hidden;
+  border-radius:28px;border:1px solid var(--line);
+  background:#12121A;padding:clamp(1.8rem,5vw,3.4rem);
+}
+.panel::before{
+  content:"";position:absolute;width:420px;height:280px;right:-60px;bottom:-120px;
+  background:radial-gradient(closest-side,rgba(244,123,32,.55),transparent 70%);
+  pointer-events:none;
+}
+.panel h2,.panel p,.panel .btn{position:relative}
+.panel p{margin-top:1rem;max-width:38rem;color:var(--muted);font-size:1.02rem}
+.panel .btn{margin-top:1.5rem}
+
+.faq{background:var(--night-2)}
+.faq-grid{display:grid;gap:1.5rem}
+.faq h2{font-size:clamp(2.2rem,5vw,3rem)}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  cursor:pointer;list-style:none;padding:1.05rem 0;
+  font-size:1.02rem;font-weight:400;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::marker{content:""}
+.plus{
+  flex:0 0 auto;width:1.4rem;text-align:center;
+  color:var(--orange);font-weight:300;font-size:1.45rem;line-height:1;
+}
+.faq details[open] .plus{transform:rotate(45deg)}
+.faq details p{margin:0 0 1.05rem;color:var(--muted);max-width:42rem;font-size:.98rem}
+
+.foot{padding:1.4rem 0 5.5rem;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
+
+.js .reveal{opacity:0;transform:translateY(18px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+@media (hover:hover){
+  .expert:hover{
+    transform:translateY(-4px);
+    border-color:rgba(244,123,32,.85);
+    box-shadow:0 0 0 1px rgba(244,123,32,.35),0 18px 40px rgba(244,123,32,.12);
+  }
+}
+@media (min-width:760px){
+  .nav-links{display:flex}
+  .experts li{flex:1 1 calc(50% - .5rem);max-width:calc(50% - .45rem)}
+  .promises{grid-template-columns:1fr 1fr 1fr;gap:1rem;align-items:stretch}
+}
+@media (min-width:980px){
+  .hero{padding:8.5rem 0 5.5rem}
+  .hero h1{font-size:3.5rem;max-width:none;letter-spacing:-.05em}
+  .hero h1 span{display:block}
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(300px,.82fr);gap:3rem;margin-top:2.4rem}
+  .plan-layout{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:2rem}
+  .faq-grid{grid-template-columns:.72fr 1.28fr;gap:3rem;align-items:start}
+  .experts li{flex:1 1 240px;max-width:320px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .btn:active{transform:none}
+  .js .reveal{opacity:1;transform:none}
+  .btn:active,.expert:hover{transform:none}
+  .expert,.plus,.js .reveal.in{transition:none}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header class="top wrap">
-  <a class="brand" href="#content">Go-To-Market Experts</a>
+<header class="nav">
+  <a class="word" href="#content">Go-To-Market <span>Experts</span></a>
+  <nav class="nav-links" aria-label="On this page">
+    <a href="#plan">One plan</a>
+    <a href="#team">How the team works</a>
+    <a href="#brand">Your brand</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <button type="button" class="btn" data-open-plan>Start a plan</button>
 </header>
 <main id="content">
-  <section class="hero wrap">
-    <h1>Give every client a complete go-to-market plan, built with seven AI experts on your team</h1>
-    <p class="sub">Market intelligence, sizing, customer profile, target accounts, organic growth, messaging and ad copy. One guided conversation, ready for your client and your brand.</p>
-    <div class="cta">
-      <button type="button" class="btn" data-open-plan>Start a plan for a client</button>
-      <p class="fine">Bring a real client or a practice one. Your client's information is never used to train AI models.</p>
-    </div>
-  </section>
-
-  <section class="band wrap">
-    <h2>One plan, seven jobs</h2>
-    <p class="lede">A real go-to-market plan needs market research, opportunity sizing, a customer profile, a target account list, an organic growth plan, messaging and ad copy. Clients expect all seven. Most consultants are one person, or a small team, carrying the whole load.</p>
-  </section>
-
-  <section class="band jobs">
+  <section class="hero">
     <div class="wrap">
-      <h2>How the team works</h2>
-      <ul class="roster">
-        <li><span class="role">Market Intelligence Analyst</span> maps the market and the competition</li>
-        <li><span class="role">Opportunity Sizer</span> estimates the size of the prize</li>
-        <li><span class="role">Customer Blueprint Architect</span> defines who to serve first</li>
-        <li><span class="role">Target Account Scout</span> names the accounts worth pursuing</li>
-        <li><span class="role">Organic Growth Architect</span> plans the growth you don't pay for</li>
-        <li><span class="role">Growth Messaging Architect</span> writes what you'll say and why</li>
-        <li><span class="role">Ad Copy Architect</span> drafts the ads</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="band wrap">
-    <div class="promises">
-      <article>
-        <h2>What you hand your client</h2>
-        <p>A client-ready go-to-market plan, built section by section. You check each section as it's written, add what only you know about the client, and present it as your work, because the judgment in it is yours.</p>
-      </article>
-      <article>
-        <h2>Your brand, not ours</h2>
-        <p>Go-To-Market Experts can run under your own brand. Your clients see your practice, and the plan reaches them under your name.</p>
-      </article>
-      <article>
-        <h2>Any client, any industry</h2>
-        <p>Software, services, manufacturing, healthcare, nonprofits, local businesses. The team asks the questions every market requires, and you bring what you know about the client.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="band close">
-    <div class="wrap close-inner">
+      <h1><span>Give every client a complete</span> <span>go-to-market plan, built with</span> <span class="peach">seven AI experts on your team</span></h1>
+      <div class="hero-grid">
       <div>
-        <h2>Bring one client. See the plan take shape.</h2>
-        <p>Start with the client on your desk this week. The first expert begins with what they sell, who buys it and what they're launching.</p>
+        <p class="sub">Market intelligence, sizing, customer profile, target accounts, organic growth, messaging and ad copy. One guided conversation, ready for your client and your brand.</p>
+        <div class="cta">
+          <button type="button" class="btn" data-open-plan>Start a plan for a client</button>
+          <p class="fine">Bring a real client or a practice one. Your client's information is never used to train AI models.</p>
+        </div>
       </div>
-      <button type="button" class="btn" data-open-plan>Start a plan for a client</button>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-top">
+          <span class="lamp on"></span><span class="lamp"></span><span class="lamp"></span>
+          <span class="mock-title">Go-to-market plan</span>
+        </div>
+        <ul>
+          <li>Market <span class="tick"><svg viewBox="0 0 16 16"><path d="M3.5 8.2 6.4 11.2 12.5 4.8"/></svg></span></li>
+          <li>Sizing <span class="tick"><svg viewBox="0 0 16 16"><path d="M3.5 8.2 6.4 11.2 12.5 4.8"/></svg></span></li>
+          <li>Customer <span class="tick"><svg viewBox="0 0 16 16"><path d="M3.5 8.2 6.4 11.2 12.5 4.8"/></svg></span></li>
+          <li>Accounts <span class="tick"><svg viewBox="0 0 16 16"><path d="M3.5 8.2 6.4 11.2 12.5 4.8"/></svg></span></li>
+          <li>Messaging <span class="tick"><svg viewBox="0 0 16 16"><path d="M3.5 8.2 6.4 11.2 12.5 4.8"/></svg></span></li>
+          <li>Ads <span class="tick"><svg viewBox="0 0 16 16"><path d="M3.5 8.2 6.4 11.2 12.5 4.8"/></svg></span></li>
+          <li>Organic <span class="tick"><svg viewBox="0 0 16 16"><path d="M3.5 8.2 6.4 11.2 12.5 4.8"/></svg></span></li>
+        </ul>
+      </div>
+      </div>
     </div>
   </section>
 
-  <section class="band wrap faq" aria-labelledby="faq-title">
-    <h2 id="faq-title">FAQ</h2>
-    <details name="faq">
-      <summary>Who is this for?</summary>
-      <p>Consultants, agencies and fractional marketers who build go-to-market plans for their clients.</p>
-    </details>
-    <details name="faq">
-      <summary>Does it replace my judgment?</summary>
-      <p>No. The team does the research and the drafting. You make the calls, edit the plan and own the client relationship.</p>
-    </details>
-    <details name="faq">
-      <summary>Is my client's information safe?</summary>
-      <p>Your client's information is encrypted, and it is never used to train AI models.</p>
-    </details>
-    <details name="faq">
-      <summary>Can I use my own brand?</summary>
-      <p>Yes. Go-To-Market Experts can be white-labeled, so your clients see your practice.</p>
-    </details>
-    <details name="faq">
-      <summary>Does it work for my client's industry?</summary>
-      <p>It's built for any industry. The experts adapt their questions to the market you describe.</p>
-    </details>
-    <details name="faq">
-      <summary>What does it cost?</summary>
-      <p>Four founding pilot seats are open at no cost. After that, join the list for founding pricing.</p>
-    </details>
+  <section class="band plan" id="plan">
+    <div class="wrap plan-layout">
+      <div class="reveal">
+        <p class="eyebrow">01 · One plan</p>
+        <h2>One plan, <span class="accent">seven jobs</span></h2>
+        <p class="lede">A real go-to-market plan needs market research, opportunity sizing, a customer profile, a target account list, an organic growth plan, messaging and ad copy. Clients expect all seven. Most consultants are one person, or a small team, carrying the whole load.</p>
+      </div>
+      <p class="big" aria-hidden="true">07</p>
+    </div>
+  </section>
+
+  <section class="band team" id="team">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">02 · How the team works</p>
+        <h2>How the <span class="accent">team works</span></h2>
+      </div>
+      <ol class="experts">
+        <li class="reveal"><article class="expert">
+          <div class="expert-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5"/></svg></span><span class="num">01</span></div>
+          <h3>Market Intelligence Analyst</h3>
+          <p>maps the market and the competition</p>
+        </article></li>
+        <li class="reveal"><article class="expert">
+          <div class="expert-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V11M12 19V5M20 19v-7"/></svg></span><span class="num">02</span></div>
+          <h3>Opportunity Sizer</h3>
+          <p>estimates the size of the prize</p>
+        </article></li>
+        <li class="reveal"><article class="expert">
+          <div class="expert-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5.5 19.5c1.2-3 3.4-4.5 6.5-4.5s5.3 1.5 6.5 4.5"/></svg></span><span class="num">03</span></div>
+          <h3>Customer Blueprint Architect</h3>
+          <p>defines who to serve first</p>
+        </article></li>
+        <li class="reveal"><article class="expert">
+          <div class="expert-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r=".8" fill="currentColor" stroke="none"/></svg></span><span class="num">04</span></div>
+          <h3>Target Account Scout</h3>
+          <p>names the accounts worth pursuing</p>
+        </article></li>
+        <li class="reveal"><article class="expert">
+          <div class="expert-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V11"/><path d="M12 14c-4.2.2-6.5-2.4-6.5-6.2 4.4.1 6.5 2.6 6.5 6.2z"/><path d="M12 12.5c4-.6 6.2-3.4 6.2-6.8-4.2.2-6.2 3-6.2 6.8z"/></svg></span><span class="num">05</span></div>
+          <h3>Organic Growth Architect</h3>
+          <p>plans the growth you don't pay for</p>
+        </article></li>
+        <li class="reveal"><article class="expert">
+          <div class="expert-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16.5V8.2A1.7 1.7 0 0 1 7.7 6.5h8.6A1.7 1.7 0 0 1 18 8.2v5.2a1.7 1.7 0 0 1-1.7 1.7H9.2L6 18.2z"/></svg></span><span class="num">06</span></div>
+          <h3>Growth Messaging Architect</h3>
+          <p>writes what you'll say and why</p>
+        </article></li>
+        <li class="reveal"><article class="expert">
+          <div class="expert-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="13" rx="2"/><path d="M8 14.5l2.2-2.6 1.8 1.7L16 9.5"/></svg></span><span class="num">07</span></div>
+          <h3>Ad Copy Architect</h3>
+          <p>drafts the ads</p>
+        </article></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band cream" id="brand">
+    <div class="wrap">
+      <div class="promises">
+        <article class="promise reveal">
+          <h2>What you hand <span class="accent">your client</span></h2>
+          <p>A client-ready go-to-market plan, built section by section. You check each section as it's written, add what only you know about the client, and present it as your work, because the judgment in it is yours.</p>
+        </article>
+        <article class="promise reveal">
+          <h2>Your brand, <span class="accent">not ours</span></h2>
+          <p>Go-To-Market Experts can run under your own brand. Your clients see your practice, and the plan reaches them under your name.</p>
+        </article>
+        <article class="promise reveal">
+          <h2>Any client, <span class="accent">any industry</span></h2>
+          <p>Software, services, manufacturing, healthcare, nonprofits, local businesses. The team asks the questions every market requires, and you bring what you know about the client.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band finale" id="start">
+    <div class="wrap">
+      <div class="panel reveal">
+        <h2>Bring one client. See the plan <span class="accent">take shape.</span></h2>
+        <p>Start with the client on your desk this week. The first expert begins with what they sell, who buys it and what they're launching.</p>
+        <button type="button" class="btn" data-open-plan>Start a plan for a client</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <h2 id="faq-title">FAQ</h2>
+      <div>
+        <details name="faq">
+          <summary>Who is this for? <span class="plus" aria-hidden="true">+</span></summary>
+          <p>Consultants, agencies and fractional marketers who build go-to-market plans for their clients.</p>
+        </details>
+        <details name="faq">
+          <summary>Does it replace my judgment? <span class="plus" aria-hidden="true">+</span></summary>
+          <p>No. The team does the research and the drafting. You make the calls, edit the plan and own the client relationship.</p>
+        </details>
+        <details name="faq">
+          <summary>Is my client's information safe? <span class="plus" aria-hidden="true">+</span></summary>
+          <p>Your client's information is encrypted, and it is never used to train AI models.</p>
+        </details>
+        <details name="faq">
+          <summary>Can I use my own brand? <span class="plus" aria-hidden="true">+</span></summary>
+          <p>Yes. Go-To-Market Experts can be white-labeled, so your clients see your practice.</p>
+        </details>
+        <details name="faq">
+          <summary>Does it work for my client's industry? <span class="plus" aria-hidden="true">+</span></summary>
+          <p>It's built for any industry. The experts adapt their questions to the market you describe.</p>
+        </details>
+        <details name="faq">
+          <summary>What does it cost? <span class="plus" aria-hidden="true">+</span></summary>
+          <p>Four founding pilot seats are open at no cost. After that, join the list for founding pricing.</p>
+        </details>
+      </div>
+    </div>
   </section>
 </main>
-<footer class="foot wrap">
-  <p>© 2026 Go-To-Market Experts</p>
+<footer class="foot">
+  <div class="wrap"><p>© 2026 Go-To-Market Experts</p></div>
 </footer>
 <script>
-  window.MecAI = window.MecAI || function () {
-    (window.MecAI.q = window.MecAI.q || []).push([].slice.call(arguments));
-  };
-  function focusChat() {
-    var frame = document.getElementById("meclabs-ai-widget");
-    if (!frame) return false;
-    try { frame.focus({ preventScroll: true }); }
-    catch (err) { frame.focus(); }
-    return true;
-  }
-  document.querySelectorAll("[data-open-plan]").forEach(function (button) {
-    button.addEventListener("click", function () {
-      window.MecAI("open");
-      if (focusChat()) return;
-      var tries = 0;
-      var timer = setInterval(function () {
-        tries += 1;
-        if (focusChat() || tries > 25) clearInterval(timer);
-      }, 100);
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("js");
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.14 });
+      document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+    }
+    window.MecAI = window.MecAI || function () {
+      (window.MecAI.q = window.MecAI.q || []).push([].slice.call(arguments));
+    };
+    function focusChat() {
+      var frame = document.getElementById("meclabs-ai-widget");
+      if (!frame) return false;
+      try { frame.focus({ preventScroll: true }); }
+      catch (err) { frame.focus(); }
+      return true;
+    }
+    document.querySelectorAll("[data-open-plan]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        window.MecAI("open");
+        if (focusChat()) return;
+        var tries = 0;
+        var timer = setInterval(function () {
+          tries += 1;
+          if (focusChat() || tries > 25) clearInterval(timer);
+        }, 100);
+      });
     });
-  });
+  })();
 </script>
 <script async src="https://meclabsai.com/embed/chat.js?appId=Z1kR36e9JV7Q"></script>
 </body>
