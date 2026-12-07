@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go-To-Market Experts</title>
+<meta name="description" content="Market intelligence, sizing, customer profile, target accounts, organic growth, messaging and ad copy. One guided conversation, ready for your client and your brand.">
+<link rel="canonical" href="https://gotomarketexperts.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Go-To-Market Experts">
+<meta property="og:title" content="Give every client a complete go-to-market plan, built with seven AI experts on your team">
+<meta property="og:description" content="Market intelligence, sizing, customer profile, target accounts, organic growth, messaging and ad copy. One guided conversation, ready for your client and your brand.">
+<meta property="og:url" content="https://gotomarketexperts.app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Give every client a complete go-to-market plan, built with seven AI experts on your team">
+<meta name="twitter:description" content="Market intelligence, sizing, customer profile, target accounts, organic growth, messaging and ad copy. One guided conversation, ready for your client and your brand.">
+<meta name="theme-color" content="#07070D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307070D'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23F47B20' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/inter-300.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:300;font-display:swap;src:url("fonts/inter-300.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url("fonts/inter-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url("fonts/inter-500.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --night:#07070D;
+  --night-2:#0A0A10;
+  --card:#12121A;
+  --card-2:#16161E;
+  --line:#26262F;
+  --text:#F2F2F5;
+  --muted:#8A8A99;
+  --cream:#F0EDE6;
+  --cream-ink:#111118;
+  --cream-muted:#55555F;
+  --orange:#F47B20;
+  --orange-deep:#C24E0A;
+  --peach:#F6B07A;
+  --violet:#8FA8FF;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"Cascadia Mono","SFMono-Regular","Liberation Mono",monospace;
+  --wrap:1120px;
+  --pad:clamp(1.15rem,4vw,1.75rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--night);
+  color:var(--text);
+  font:400 16px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+button,a,summary{font-family:inherit}
+:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.skip{
+  position:absolute;left:1rem;top:-4rem;z-index:80;
+  background:#fff;color:#111;padding:.55rem .9rem;border-radius:8px;
+}
+.skip:focus{top:1rem}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad)}
+section{scroll-margin-top:6.5rem}
+
+.nav{
+  position:fixed;z-index:30;top:14px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:.35rem;
+  width:max-content;max-width:calc(100% - 1.25rem);
+  padding:.4rem .4rem .4rem .95rem;
+  border-radius:999px;
+  background:rgba(10,10,16,.72);
+  border:1px solid rgba(242,242,245,.1);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.word{
+  display:inline-flex;align-items:baseline;gap:.35rem;
+  text-decoration:none;font-weight:500;font-size:.92rem;letter-spacing:-.02em;
+  white-space:nowrap;margin-right:.35rem;
+}
+.word span{color:var(--peach);font-weight:400}
+.nav-links{display:none;align-items:center;gap:.15rem}
+.nav-links a{
+  text-decoration:none;color:var(--muted);font-size:.84rem;
+  padding:.45rem .65rem;border-radius:999px;
+}
+.nav-links a:hover{color:var(--text)}
+.btn{
+  appearance:none;border:0;cursor:pointer;position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:2.7rem;padding:.7rem 1.05rem;border-radius:999px;
+  background:linear-gradient(180deg,#F7931E,#E8650F);
+  color:#140C08;font-weight:500;font-size:.92rem;letter-spacing:-.01em;
+  box-shadow:0 8px 28px rgba(244,123,32,.32);
+  animation:glowpulse 3.2s ease-in-out infinite;
+}
+.btn::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 32%,rgba(255,255,255,.5) 50%,transparent 68%);
+  transform:translateX(-130%);
+}
+.btn:hover::before{animation:sheen .75s ease}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(1px)}
+.nav .btn{min-height:2.35rem;padding:.55rem .9rem;font-size:.84rem;white-space:nowrap}
+
+.hero{
+  position:relative;overflow:hidden;
+  padding:7.5rem 0 4.5rem;
+  background:var(--night);
+  --px:0px;--py:0px;
+}
+.glow,.dots{position:absolute;pointer-events:none}
+.glow{inset:-8% auto auto 4%;width:min(560px,80vw);height:380px;z-index:0}
+.glow-in{
+  width:100%;height:100%;
+  background:radial-gradient(closest-side,rgba(244,123,32,.42),transparent 72%);
+  filter:blur(6px);
+  animation:drift 10s ease-in-out infinite;
+}
+.dots{
+  inset:-40px;
+  background-image:radial-gradient(rgba(242,242,245,.16) 1px,transparent 1px);
+  background-size:22px 22px;
+  transform:translate3d(var(--px),var(--py),0);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:120px;z-index:1;
+  background:linear-gradient(transparent,var(--night));pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:2}
+.hero-grid{position:relative;z-index:1;display:grid;gap:2.5rem;align-items:center}
+.hero h1{
+  font-weight:300;letter-spacing:-.045em;line-height:.96;
+  font-size:clamp(1.85rem,7.6vw,2.35rem);
+  text-transform:uppercase;max-width:16em;
+}
+.hero h1 span{display:block}
+.hero h1 .peach{color:var(--peach)}
+.js .hero h1 .line{
+  opacity:0;filter:blur(8px);transform:translateY(18px);
+  animation:rise .85s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.js .hero h1 .line:nth-child(2){animation-delay:.14s}
+.js .hero h1 .line:nth-child(3){animation-delay:.28s}
+.js .hero h1 .peach{
+  background-image:linear-gradient(100deg,#F6B07A 0%,#F6B07A 36%,#fff6ec 48%,#F47B20 62%,#F6B07A 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:rise .85s cubic-bezier(.2,.7,.2,1) .28s forwards,shimmer 5.5s linear 1.1s infinite;
+}
+.sub{margin-top:1.2rem;max-width:38rem;color:var(--muted);font-size:1.02rem;line-height:1.55}
+.cta{margin-top:1.6rem}
+.fine{margin-top:.85rem;max-width:36rem;color:var(--muted);font-size:.94rem}
+
+.stage{position:relative;perspective:1100px;padding:0 .4rem 1.1rem 0}
+.stage-back{
+  position:absolute;inset:22px -8px -8px 16px;border-radius:24px;
+  background:linear-gradient(160deg,#2a160c,#120e0c);
+  transform:rotate(4deg);
+  box-shadow:0 28px 50px rgba(0,0,0,.45);
+}
+.mock{
+  position:relative;
+  background:linear-gradient(180deg,#17171f,#101016);
+  border:1px solid rgba(244,123,32,.35);border-radius:22px;
+  box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 36px rgba(244,123,32,.16);
+  transform:rotateY(-7deg) rotateX(4deg);
+  overflow:hidden;
+}
+.meter{height:3px;background:#26262F}
+.meter span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#F7931E,#E8650F);transition:width .45s ease}
+.mock.live .meter span{width:0}
+.mock-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.85rem 1rem .7rem}
+.chip{
+  font-size:.75rem;color:var(--text);background:#1c1c26;
+  border:1px solid var(--line);border-radius:999px;padding:.32rem .6rem;
+}
+.status{font:400 .68rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.mock ul{list-style:none;margin:0;padding:0 .35rem .4rem}
+.mock li{
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:.55rem;
+  padding:.62rem .65rem;border-top:1px solid rgba(38,38,47,.9);font-size:.95rem;
+}
+.mock.live li{opacity:0;transform:translateY(8px)}
+.mock.live li.on{opacity:1;transform:none;transition:opacity .35s ease,transform .35s ease}
+.pill{
+  font:500 .68rem/1 var(--mono);letter-spacing:.03em;color:var(--peach);
+  background:rgba(244,123,32,.12);border:1px solid rgba(244,123,32,.3);
+  border-radius:999px;padding:.28rem .45rem;white-space:nowrap;
+}
+.spark{width:46px;height:16px;display:block}
+.spark rect{fill:#F47B20;transform-box:fill-box;transform-origin:center bottom;transform:scaleY(1)}
+.mock.live .spark rect{fill:#3a3a46;transform:scaleY(.35)}
+.mock.live li.on .spark rect{fill:#F47B20;transform:scaleY(1);transition:transform .45s ease}
+.mock li.on .spark rect:nth-child(2){transition-delay:.04s}
+.mock li.on .spark rect:nth-child(3){transition-delay:.08s}
+.mock li.on .spark rect:nth-child(4){transition-delay:.12s}
+.mock li.on .spark rect:nth-child(5){transition-delay:.16s}
+.tick{
+  width:1.3rem;height:1.3rem;border-radius:999px;flex:0 0 auto;
+  display:grid;place-items:center;color:var(--orange);
+  background:rgba(244,123,32,.2);
+}
+.tick::before{
+  content:"";width:.42rem;height:.22rem;border-left:2px solid currentColor;border-bottom:2px solid currentColor;
+  transform:translateY(-1px) rotate(-45deg);
+}
+.mock.live .tick{transform:scale(.4);opacity:0;background:rgba(244,123,32,.08)}
+.mock.live li.on .tick{transform:scale(1);opacity:1;background:rgba(244,123,32,.2);transition:transform .28s ease .12s,opacity .28s ease .12s,background .28s ease}
+
+.band{padding:clamp(4.2rem,8vw,6.5rem) 0}
+.eyebrow{
+  font:400 .72rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:.9rem;
+}
+.band h2{
+  font-weight:300;letter-spacing:-.03em;line-height:1.08;
+  font-size:clamp(2rem,4vw,2.7rem);text-wrap:balance;max-width:16em;
+}
+.accent{
+  color:var(--orange);
+  background-image:linear-gradient(currentColor,currentColor);
+  background-repeat:no-repeat;background-position:0 96%;background-size:0 2px;
+}
+.js .reveal.in .accent{background-size:100% 2px;transition:background-size .7s ease .2s}
+.lede{margin-top:1rem;max-width:40rem;color:var(--muted);font-size:1.02rem}
+.plan{background:var(--night-2)}
+.plan-layout{display:grid;gap:1.5rem}
+.big{
+  margin:0;font-weight:300;letter-spacing:-.06em;line-height:.8;
+  font-size:clamp(5.5rem,16vw,9.5rem);color:var(--peach);
+}
+
+.team{background:var(--night)}
+.team-head{display:grid;gap:1.4rem;align-items:end}
+.experts{
+  list-style:none;margin:2rem 0 0;padding:0;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:.85rem;
+}
+.experts li{flex:1 1 100%;min-width:0}
+.expert{
+  height:100%;position:relative;
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:1.15rem 1.2rem 1.3rem;
+  transition:border-color .25s ease,box-shadow .25s ease,transform .2s ease;
+  transform-style:preserve-3d;
+}
+.expert::after{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(244,123,32,.95) 50%,transparent 65%);
+  background-size:220% 100%;background-position:120% 0;opacity:0;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.chatlet{
+  background:#12121A;border:1px solid var(--line);border-radius:18px;
+  padding:.85rem 1rem 1rem;box-shadow:0 18px 40px rgba(0,0,0,.28);max-width:28rem;
+}
+.chatlet .who{font-size:.78rem;color:var(--peach)}
+.chatlet p{margin-top:.35rem;min-height:1.45em;color:var(--text)}
+.chatlet p.typing::after{
+  content:"";display:inline-block;width:1px;height:.9em;margin-left:2px;
+  background:var(--peach);vertical-align:-.1em;animation:caret 1s steps(1) infinite;
+}
+.icon{width:1.7rem;height:1.7rem;display:block;color:var(--peach)}
+.icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.expert-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.35rem}
+.num{font:400 .72rem/1 var(--mono);letter-spacing:.14em;color:var(--muted)}
+.expert h3{
+  font-weight:400;font-size:1.2rem;letter-spacing:-.02em;line-height:1.25;
+}
+.expert p{margin-top:.4rem;color:var(--muted);font-size:.95rem}
+
+.cream{background:var(--cream);color:var(--cream-ink)}
+.cream .accent{color:var(--orange-deep)}
+.promises{display:grid;gap:1rem;margin-top:.25rem}
+.promise{
+  background:#FBF8F2;border:1px solid rgba(17,17,24,.08);border-radius:22px;
+  padding:1.45rem 1.35rem 1.55rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 22px 44px rgba(17,17,24,.14),0 2px 6px rgba(17,17,24,.06);
+}
+.promise h2{font-size:clamp(1.7rem,3vw,2.15rem)}
+.promise p{margin-top:.75rem;color:var(--cream-muted);font-size:.98rem}
+
+.finale{background:var(--night);padding-top:0}
+.panel{
+  position:relative;overflow:hidden;
+  border-radius:28px;border:1px solid var(--line);
+  background:#12121A;padding:clamp(1.8rem,5vw,3.4rem);
+}
+.panel::before{
+  content:"";position:absolute;width:420px;height:280px;right:-60px;bottom:-120px;
+  background:radial-gradient(closest-side,rgba(244,123,32,.55),transparent 70%);
+  pointer-events:none;
+}
+.panel h2,.panel p,.panel .btn{position:relative}
+.panel p{margin-top:1rem;max-width:38rem;color:var(--muted);font-size:1.02rem}
+.panel .btn{margin-top:1.5rem}
+
+.faq{background:var(--night-2)}
+.faq-grid{display:grid;gap:1.5rem}
+.faq h2{font-size:clamp(2.2rem,5vw,3rem)}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  cursor:pointer;list-style:none;padding:1.05rem 0;
+  font-size:1.02rem;font-weight:400;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::marker{content:""}
+.plus{
+  flex:0 0 auto;width:1.4rem;text-align:center;
+  color:var(--orange);font-weight:300;font-size:1.45rem;line-height:1;
+}
+.faq details[open] .plus{transform:rotate(45deg)}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s ease}
+.fold-in{overflow:hidden}
+details[open] .fold{grid-template-rows:1fr}
+.faq details p{margin:0 0 1.05rem;color:var(--muted);max-width:42rem;font-size:.98rem}
+
+.foot{padding:1.4rem 0 5.5rem;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
+
+.js .reveal{opacity:0;transform:translateY(18px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+.js .experts li.reveal{transition-delay:calc(var(--d,0) * 80ms)}
+@media (hover:hover){
+  .expert:hover{
+    border-color:rgba(244,123,32,.85);
+    box-shadow:0 16px 36px rgba(244,123,32,.16);
+  }
+  .expert:hover::after{opacity:1;background-position:-20% 0;transition:background-position .8s ease,opacity .2s ease}
+}
+@media (min-width:760px){
+  .nav-links{display:flex}
+  .experts li{flex:1 1 calc(50% - .5rem);max-width:calc(50% - .45rem)}
+  .promises{grid-template-columns:1fr 1fr 1fr;gap:1rem;align-items:stretch}
+}
+@media (min-width:980px){
+  .hero{padding:8.5rem 0 5.5rem}
+  .hero h1{font-size:3.5rem;max-width:none;letter-spacing:-.05em}
+  .hero h1 span{display:block}
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(300px,.82fr);gap:3rem;margin-top:2.4rem}
+  .plan-layout{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:2rem}
+  .team-head{grid-template-columns:minmax(0,1.15fr) minmax(240px,.7fr)}
+  .faq-grid{grid-template-columns:.72fr 1.28fr;gap:3rem;align-items:start}
+  .experts li{flex:1 1 240px;max-width:320px}
+}
+@keyframes rise{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes shimmer{to{background-position:-120% 0}}
+@keyframes drift{
+  0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.8}
+  50%{transform:translate3d(36px,22px,0) scale(1.08);opacity:1}
+}
+@keyframes glowpulse{
+  0%,100%{box-shadow:0 8px 22px rgba(244,123,32,.28)}
+  50%{box-shadow:0 10px 34px rgba(244,123,32,.55)}
+}
+@keyframes sheen{to{transform:translateX(130%)}}
+@keyframes caret{50%{opacity:0}}
+@media (max-width:979px){
+  .mock{transform:none}
+  .stage{padding:0}
+  .stage-back{inset:auto 12px -10px 18px;height:70%;transform:rotate(2.5deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal,.js .hero h1 .line{opacity:1;filter:none;transform:none;animation:none}
+  .js .hero h1 .peach{
+    color:var(--peach);background:none;-webkit-text-fill-color:var(--peach);animation:none;
+  }
+  .glow-in,.btn,.chatlet p.typing::after{animation:none}
+  .btn:active,.expert:hover{transform:none}
+  .expert,.plus,.fold,.js .reveal.in,.meter span,.mock.live li,.tick{transition:none}
+  .mock.live li,.tick{opacity:1;transform:none}
+  .meter span{width:100%}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="nav">
+  <a class="word" href="#content">Go-To-Market <span>Experts</span></a>
+  <nav class="nav-links" aria-label="On this page">
+    <a href="#plan">One plan</a>
+    <a href="#team">How the team works</a>
+    <a href="#brand">Your brand</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <button type="button" class="btn" data-open-plan>Start a plan</button>
+</header>
+<main id="content">
+  <section class="hero">
+    <div class="wrap">
+      <div class="glow" aria-hidden="true"><div class="glow-in"></div></div>
+      <div class="dots" aria-hidden="true"></div>
+      <h1><span class="line">Give every client a complete</span> <span class="line">go-to-market plan, built with</span> <span class="line peach">seven AI experts on your team</span></h1>
+      <div class="hero-grid">
+      <div>
+        <p class="sub">Market intelligence, sizing, customer profile, target accounts, organic growth, messaging and ad copy. One guided conversation, ready for your client and your brand.</p>
+        <div class="cta">
+          <button type="button" class="btn" data-open-plan>Start a plan for a client</button>
+          <p class="fine">Bring a real client or a practice one. Your client's information is never used to train AI models.</p>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="stage-back"></div>
+        <div class="mock">
+          <div class="meter"><span></span></div>
+          <div class="mock-top">
+            <span class="chip">Client: Acme Analytics</span>
+            <span class="status">Plan ready</span>
+          </div>
+          <ul>
+            <li><span>Market</span><span class="pill">TAM $</span><span class="tick"></span></li>
+            <li><span>Sizing</span><svg class="spark" viewBox="0 0 46 16"><rect x="1" y="8" width="5" height="8" rx="1"/><rect x="9" y="5" width="5" height="11" rx="1"/><rect x="17" y="9" width="5" height="7" rx="1"/><rect x="25" y="3" width="5" height="13" rx="1"/><rect x="33" y="1" width="5" height="15" rx="1"/></svg><span class="tick"></span></li>
+            <li><span>Customer</span><span class="pill">ICP</span><span class="tick"></span></li>
+            <li><span>Accounts</span><span class="pill">25 accounts</span><span class="tick"></span></li>
+            <li><span>Messaging</span><span class="pill">3 headlines</span><span class="tick"></span></li>
+            <li><span>Ads</span><span class="pill">Draft</span><span class="tick"></span></li>
+            <li><span>Organic</span><span class="pill">Growth</span><span class="tick"></span></li>
+          </ul>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band plan" id="plan">
+    <div class="wrap plan-layout">
+      <div class="reveal">
+        <p class="eyebrow">01 · One plan</p>
+        <h2>One plan, <span class="accent" data-count="7" data-end="seven">seven</span> jobs</h2>
+        <p class="lede">A real go-to-market plan needs market research, opportunity sizing, a customer profile, a target account list, an organic growth plan, messaging and ad copy. Clients expect all seven. Most consultants are one person, or a small team, carrying the whole load.</p>
+      </div>
+      <p class="big" aria-hidden="true" data-count="7" data-pad="2">07</p>
+    </div>
+  </section>
+
+  <section class="band team" id="team">
+    <div class="wrap">
+      <div class="team-head">
+        <div class="reveal">
+          <p class="eyebrow">02 · How the team works</p>
+          <h2>How the <span class="accent">team works</span></h2>
+        </div>
+        <div class="chatlet" aria-hidden="true">
+          <div class="who">Market Intelligence Analyst</div>
+          <p data-type="maps the market and the competition">maps the market and the competition</p>
+        </div>
+      </div>
+      <ol class="experts">
+        <li class="reveal" style="--d:0"><article class="expert">
+          <div class="expert-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5"/></svg></span><span class="num">01</span></div>
+          <h3>Market Intelligence Analyst</h3>
+          <p>maps the market and the competition</p>
+        </article></li>
+        <li class="reveal" style="--d:1"><article class="expert">
+          <div class="expert-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V11M12 19V5M20 19v-7"/></svg></span><span class="num">02</span></div>
+          <h3>Opportunity Sizer</h3>
+          <p>estimates the size of the prize</p>
+        </article></li>
+        <li class="reveal" style="--d:2"><article class="expert">
+          <div class="expert-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5.5 19.5c1.2-3 3.4-4.5 6.5-4.5s5.3 1.5 6.5 4.5"/></svg></span><span class="num">03</span></div>
+          <h3>Customer Blueprint Architect</h3>
+          <p>defines who to serve first</p>
+        </article></li>
+        <li class="reveal" style="--d:3"><article class="expert">
+          <div class="expert-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r=".8" fill="currentColor" stroke="none"/></svg></span><span class="num">04</span></div>
+          <h3>Target Account Scout</h3>
+          <p>names the accounts worth pursuing</p>
+        </article></li>
+        <li class="reveal" style="--d:4"><article class="expert">
+          <div class="expert-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V11"/><path d="M12 14c-4.2.2-6.5-2.4-6.5-6.2 4.4.1 6.5 2.6 6.5 6.2z"/><path d="M12 12.5c4-.6 6.2-3.4 6.2-6.8-4.2.2-6.2 3-6.2 6.8z"/></svg></span><span class="num">05</span></div>
+          <h3>Organic Growth Architect</h3>
+          <p>plans the growth you don't pay for</p>
+        </article></li>
+        <li class="reveal" style="--d:5"><article class="expert">
+          <div class="expert-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16.5V8.2A1.7 1.7 0 0 1 7.7 6.5h8.6A1.7 1.7 0 0 1 18 8.2v5.2a1.7 1.7 0 0 1-1.7 1.7H9.2L6 18.2z"/></svg></span><span class="num">06</span></div>
+          <h3>Growth Messaging Architect</h3>
+          <p>writes what you'll say and why</p>
+        </article></li>
+        <li class="reveal" style="--d:6"><article class="expert">
+          <div class="expert-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="13" rx="2"/><path d="M8 14.5l2.2-2.6 1.8 1.7L16 9.5"/></svg></span><span class="num">07</span></div>
+          <h3>Ad Copy Architect</h3>
+          <p>drafts the ads</p>
+        </article></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band cream" id="brand">
+    <div class="wrap">
+      <div class="promises">
+        <article class="promise reveal">
+          <h2>What you hand <span class="accent">your client</span></h2>
+          <p>A client-ready go-to-market plan, built section by section. You check each section as it's written, add what only you know about the client, and present it as your work, because the judgment in it is yours.</p>
+        </article>
+        <article class="promise reveal">
+          <h2>Your brand, <span class="accent">not ours</span></h2>
+          <p>Go-To-Market Experts can run under your own brand. Your clients see your practice, and the plan reaches them under your name.</p>
+        </article>
+        <article class="promise reveal">
+          <h2>Any client, <span class="accent">any industry</span></h2>
+          <p>Software, services, manufacturing, healthcare, nonprofits, local businesses. The team asks the questions every market requires, and you bring what you know about the client.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band finale" id="start">
+    <div class="wrap">
+      <div class="panel reveal">
+        <h2>Bring one client. See the plan <span class="accent">take shape.</span></h2>
+        <p>Start with the client on your desk this week. The first expert begins with what they sell, who buys it and what they're launching.</p>
+        <button type="button" class="btn" data-open-plan>Start a plan for a client</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <h2 id="faq-title">FAQ</h2>
+      <div>
+        <details name="faq">
+          <summary>Who is this for? <span class="plus" aria-hidden="true">+</span></summary>
+          <div class="fold"><div class="fold-in"><p>Consultants, agencies and fractional marketers who build go-to-market plans for their clients.</p></div></div>
+        </details>
+        <details name="faq">
+          <summary>Does it replace my judgment? <span class="plus" aria-hidden="true">+</span></summary>
+          <div class="fold"><div class="fold-in"><p>No. The team does the research and the drafting. You make the calls, edit the plan and own the client relationship.</p></div></div>
+        </details>
+        <details name="faq">
+          <summary>Is my client's information safe? <span class="plus" aria-hidden="true">+</span></summary>
+          <div class="fold"><div class="fold-in"><p>Your client's information is encrypted, and it is never used to train AI models.</p></div></div>
+        </details>
+        <details name="faq">
+          <summary>Can I use my own brand? <span class="plus" aria-hidden="true">+</span></summary>
+          <div class="fold"><div class="fold-in"><p>Yes. Go-To-Market Experts can be white-labeled, so your clients see your practice.</p></div></div>
+        </details>
+        <details name="faq">
+          <summary>Does it work for my client's industry? <span class="plus" aria-hidden="true">+</span></summary>
+          <div class="fold"><div class="fold-in"><p>It's built for any industry. The experts adapt their questions to the market you describe.</p></div></div>
+        </details>
+        <details name="faq">
+          <summary>What does it cost? <span class="plus" aria-hidden="true">+</span></summary>
+          <div class="fold"><div class="fold-in"><p>Four founding pilot seats are open at no cost. After that, join the list for founding pricing.</p></div></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap"><p>© 2026 Go-To-Market Experts</p></div>
+</footer>
+<script>
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var fine = window.matchMedia("(hover: hover) and (min-width: 980px)").matches;
+    if (!reduce) document.documentElement.classList.add("js");
+    if (!reduce && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.14 });
+      document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+    }
+    if (!reduce) {
+      var hero = document.querySelector(".hero");
+      if (fine && hero) {
+        hero.addEventListener("pointermove", function (e) {
+          if (e.pointerType && e.pointerType !== "mouse") return;
+          var r = hero.getBoundingClientRect();
+          hero.style.setProperty("--px", ((e.clientX - r.left) / r.width - 0.5) * -16 + "px");
+          hero.style.setProperty("--py", ((e.clientY - r.top) / r.height - 0.5) * -12 + "px");
+        });
+      }
+      document.querySelectorAll(".expert").forEach(function (card) {
+        if (!fine) return;
+        card.addEventListener("pointermove", function (e) {
+          var r = card.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = "perspective(700px) rotateY(" + (x * 7) + "deg) rotateX(" + (-y * 6) + "deg)";
+        });
+        card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+      });
+      var mock = document.querySelector(".mock");
+      var rows = mock ? mock.querySelectorAll("li") : [];
+      var meter = mock ? mock.querySelector(".meter span") : null;
+      var status = mock ? mock.querySelector(".status") : null;
+      var planToken = 0;
+      function playPlan(token) {
+        if (!mock || token !== planToken) return;
+        mock.classList.add("live");
+        rows.forEach(function (row) { row.classList.remove("on"); });
+        if (meter) meter.style.width = "0%";
+        if (status) status.textContent = "Building plan…";
+        rows.forEach(function (row, i) {
+          setTimeout(function () {
+            if (token !== planToken) return;
+            row.classList.add("on");
+            if (meter) meter.style.width = Math.round(((i + 1) / rows.length) * 100) + "%";
+            if (i === rows.length - 1 && status) status.textContent = "Plan ready";
+          }, 220 + i * 280);
+        });
+        setTimeout(function () {
+          if (token !== planToken) return;
+          playPlan(token);
+        }, 220 + rows.length * 280 + 3800);
+      }
+      if (mock && "IntersectionObserver" in window) {
+        var planIo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              if (mock.dataset.playing === "1") return;
+              mock.dataset.playing = "1";
+              planToken += 1;
+              playPlan(planToken);
+            } else {
+              mock.dataset.playing = "";
+              planToken += 1;
+            }
+          });
+        }, { threshold: 0.35 });
+        planIo.observe(mock);
+      }
+      document.querySelectorAll("[data-count]").forEach(function (el) {
+        var ioCount = new IntersectionObserver(function (entries) {
+          if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+          ioCount.disconnect();
+          var target = Number(el.getAttribute("data-count"));
+          var pad = Number(el.getAttribute("data-pad") || 0);
+          var end = el.getAttribute("data-end");
+          var started = performance.now();
+          function frame(now) {
+            var t = Math.min(1, (now - started) / 900);
+            var n = Math.round((1 - Math.pow(1 - t, 3)) * target);
+            el.textContent = pad ? String(n).padStart(pad, "0") : String(n);
+            if (t < 1) requestAnimationFrame(frame);
+            else if (end) el.textContent = end;
+          }
+          requestAnimationFrame(frame);
+        }, { threshold: 0.6 });
+        ioCount.observe(el);
+      });
+      document.querySelectorAll("[data-type]").forEach(function (el) {
+        var full = el.getAttribute("data-type");
+        var ioType = new IntersectionObserver(function (entries) {
+          if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+          ioType.disconnect();
+          var i = 0;
+          el.textContent = "";
+          el.classList.add("typing");
+          var timer = setInterval(function () {
+            i += 1;
+            el.textContent = full.slice(0, i);
+            if (i >= full.length) {
+              clearInterval(timer);
+              el.classList.remove("typing");
+            }
+          }, 26);
+        }, { threshold: 0.6 });
+        ioType.observe(el);
+      });
+    }
+    window.MecAI = window.MecAI || function () {
+      (window.MecAI.q = window.MecAI.q || []).push([].slice.call(arguments));
+    };
+    function focusChat() {
+      var frame = document.getElementById("meclabs-ai-widget");
+      if (!frame) return false;
+      try { frame.focus({ preventScroll: true }); }
+      catch (err) { frame.focus(); }
+      return true;
+    }
+    document.querySelectorAll("[data-open-plan]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        window.MecAI("open");
+        if (focusChat()) return;
+        var tries = 0;
+        var timer = setInterval(function () {
+          tries += 1;
+          if (focusChat() || tries > 25) clearInterval(timer);
+        }, 100);
+      });
+    });
+  })();
+</script>
+<script async src="https://meclabsai.com/embed/chat.js?appId=Z1kR36e9JV7Q"></script>
+</body>
+</html>
